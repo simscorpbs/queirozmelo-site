@@ -240,55 +240,75 @@ p{margin:0}
 .sec__head h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
 .sec__head p{color:var(--qm-color-role-text-muted-on-light);max-width:52ch}
 
-/* marcas */
-.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.brand-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border-radius:var(--qm-radius-lg);overflow:hidden;box-shadow:inset 0 0 0 1px var(--qm-color-neutral-100);transition:box-shadow .25s ease,transform .25s ease}
-.brand-card:hover{box-shadow:var(--qm-shadow-lg),inset 0 0 0 1px var(--qm-color-neutral-200);transform:translateY(-3px)}
-.brand-card__media{aspect-ratio:4/3;overflow:hidden;background:var(--qm-color-neutral-100)}
-.brand-card__media img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.brand-card:hover .brand-card__media img{transform:scale(1.03)}
-.brand-card__body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.brand-card__body .eyebrow{margin:0}
-.brand-card h3{font-size:26px}
-.brand-card p{color:var(--qm-color-role-text-muted-on-light);font-size:15px}
-.link{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--qm-color-role-accent-text-on-light)}
-
-/* marca detalhada */
-.brand{padding:clamp(72px,9vw,112px) 0;border-top:1px solid var(--qm-color-neutral-100)}
-.brand--alt{background:#FBFAF7}
-.brand__head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px;margin-bottom:40px}
-.brand__head h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02}
-.brand__maker{margin-top:10px;color:var(--qm-color-role-text-muted-on-light);font-size:14px}
-.brand__intro>p{font-size:17px;max-width:60ch}
-.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
-.ticks li{position:relative;padding-left:20px;font-size:15px;color:var(--qm-color-role-text-muted-on-light)}
+/* marcas em abas */
+.tabs{display:flex;gap:32px;border-bottom:1px solid var(--qm-color-neutral-200);margin-bottom:40px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:18px 0 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--qm-color-role-text-muted-on-light);transition:color .2s ease,border-color .2s ease;flex:none}
+.tab:hover{color:var(--qm-color-role-text-on-light)}
+.tab[aria-selected="true"]{color:var(--qm-color-role-text-on-light);border-bottom-color:var(--qm-color-brand-bronze)}
+.tab__name{font-family:var(--qm-font-family-display);font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.1;white-space:nowrap}
+.tab__sub{font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel__grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;align-items:start;margin-bottom:36px}
+.panel__name{font-size:clamp(30px,3.4vw,44px);line-height:1.05}
+.panel__maker{margin-top:8px;color:var(--qm-color-role-text-muted-on-light);font-size:13.5px}
+.panel__lead{font-size:16.5px;margin-top:18px;max-width:60ch}
+.ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:20px;font-size:14.5px;color:var(--qm-color-role-text-muted-on-light)}
 .ticks li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--qm-color-brand-bronze);transform:rotate(45deg)}
-.brand__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:48px;scrollbar-width:thin}
+.panel__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn__meta{font-weight:500;letter-spacing:.02em;text-transform:none;opacity:.7;font-size:12px}
+.docs{display:grid;gap:16px}
+.docs .h-sub{margin:0}
+.docs__site{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--qm-color-role-accent-text-on-light);text-decoration:none}
+.doc{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.doc__cover{position:relative;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--qm-radius-sm);overflow:hidden;box-shadow:var(--qm-shadow-md)}
+.doc__cover img{width:84px;aspect-ratio:3/4;object-fit:cover;object-position:top;transition:transform .4s ease}
+.doc__cover:hover img{transform:scale(1.04)}
+.doc__badge{position:absolute;left:4px;bottom:4px;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:3px 5px;border-radius:var(--qm-radius-sm);background:rgba(17,19,21,.82);color:#fff}
+.doc__title{font-weight:600;font-size:14px;line-height:1.35}
+.doc__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,210px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .shot{margin:0;scroll-snap-align:start;background:#fff;border-radius:var(--qm-radius-lg);box-shadow:inset 0 0 0 1px var(--qm-color-neutral-100);overflow:hidden;display:flex;flex-direction:column}
 .shot img{width:100%;aspect-ratio:1;object-fit:cover}
-.shot--recorte img{object-fit:contain;padding:18px;background:radial-gradient(circle at 50% 60%,#fff 0%,#F3F1EB 100%)}
+.shot--recorte img{object-fit:contain;padding:14px;background:radial-gradient(circle at 50% 60%,#fff 0%,#F3F1EB 100%)}
 .shot--pagina img{aspect-ratio:3/4;object-fit:cover;object-position:top}
-.shot figcaption{font-size:13px;padding:12px 14px;color:var(--qm-color-role-text-muted-on-light);border-top:1px solid var(--qm-color-neutral-100)}
-.brand__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
-.cat{border-top:1px solid var(--qm-color-neutral-200)}
-.cat:last-child{border-bottom:1px solid var(--qm-color-neutral-200)}
-.cat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;cursor:pointer;font-family:var(--qm-font-family-display);font-size:21px}
+.shot figcaption{font-size:12.5px;padding:10px 12px;color:var(--qm-color-role-text-muted-on-light);border-top:1px solid var(--qm-color-neutral-100)}
+
+/* gaveta da linha completa */
+.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(560px,100vw);max-width:100vw;padding:0;border:0;background:var(--qm-color-brand-alabastro);color:inherit;display:none;flex-direction:column;box-shadow:-24px 0 60px -20px rgba(0,0,0,.35)}
+.drawer[open]{display:flex;animation:drawerIn .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes drawerIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.drawer::backdrop{background:rgba(17,19,21,.45);backdrop-filter:blur(2px)}
+.drawer__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 16px;border-bottom:1px solid var(--qm-color-neutral-200)}
+.drawer__head h3{font-size:28px}
+.drawer__head .eyebrow{margin-bottom:6px}
+.drawer__close{background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:inherit;flex:none}
+.drawer__close:hover{background:var(--qm-color-neutral-100)}
+.drawer__body{flex:1;overflow-y:auto;padding:4px 24px 24px;overscroll-behavior:contain}
+.drawer__foot{padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--qm-color-neutral-200);display:flex}
+.drawer__foot .btn{flex:1}
+.cat{border-bottom:1px solid var(--qm-color-neutral-200)}
+.cat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 2px;cursor:pointer;font-family:var(--qm-font-family-display);font-size:18px;line-height:1.25}
 .cat summary::-webkit-details-marker{display:none}
-.cat summary::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s ease;flex:none;margin-left:12px}
+.cat summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s ease;flex:none;margin-left:12px}
 .cat[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-.cat__n{margin-left:auto;font-family:var(--qm-font-family-body);font-size:12px;letter-spacing:.08em;color:var(--qm-color-role-text-muted-on-light)}
-.cat__desc{color:var(--qm-color-role-text-muted-on-light);font-size:15px;margin:-4px 0 14px}
-.chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{font-size:13.5px;padding:7px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--qm-color-neutral-200)}
-.docs{position:sticky;top:96px;display:grid;gap:20px}
-.doc{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
-.doc__cover{position:relative;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--qm-radius-sm);overflow:hidden;box-shadow:var(--qm-shadow-md)}
-.doc__cover img{width:120px;aspect-ratio:3/4;object-fit:cover;object-position:top;transition:transform .4s ease}
-.doc__cover:hover img{transform:scale(1.04)}
-.doc__badge{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:4px 6px;border-radius:var(--qm-radius-sm);background:rgba(17,19,21,.82);color:#fff}
-.doc__title{font-weight:600;font-size:15px;line-height:1.35}
-.doc__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cat__n{margin-left:auto;font-family:var(--qm-font-family-body);font-size:12px;letter-spacing:.06em;color:var(--qm-color-role-text-muted-on-light);white-space:nowrap}
+.cat__desc{color:var(--qm-color-role-text-muted-on-light);font-size:14px;margin:-4px 0 12px}
+.chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:13px;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--qm-color-neutral-200)}
+
+/* menu mobile */
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;margin-left:auto;border-radius:50%;cursor:pointer;color:inherit;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:1.5px;background:currentColor;position:relative;transition:transform .25s ease,background-color .2s ease}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.top.open .menu-btn span{background:transparent}
+.top.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.top.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
 
 /* segmentos */
 .segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--qm-color-neutral-200);border:1px solid var(--qm-color-neutral-200);list-style:none;margin:0;padding:0;border-radius:var(--qm-radius-lg);overflow:hidden}
@@ -336,17 +356,61 @@ footer svg{height:34px;width:auto}
 
 @media (max-width:1080px){.segs{grid-template-columns:repeat(2,minmax(0,1fr))}.seg:last-child{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
-  .top nav{display:none}.top .btn{margin-left:auto}
-  .hero>.wrap{grid-template-columns:1fr;min-height:0;padding-top:56px;padding-bottom:56px;gap:48px}
-  .hero__stack figure:nth-child(2){transform:translateY(-20px)}
-  .sec__head,.brand__head,.brand__grid,.contact{grid-template-columns:1fr}
-  .docs{position:static}
+  .top .wrap>nav,.top .wrap>.btn{display:none}
+  .menu-btn{display:inline-flex}
+  .top .wrap{height:60px}
+  .top__logo{height:26px}
+  .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--qm-color-brand-alabastro);border-bottom:1px solid var(--qm-color-neutral-200);box-shadow:0 20px 40px -24px rgba(0,0,0,.3);padding:8px 16px 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s ease,transform .25s cubic-bezier(.2,.7,.2,1),visibility .2s}
+  .top.open .mnav{opacity:1;transform:none;visibility:visible}
+  .mnav a:not(.btn){display:block;padding:14px 4px;font-family:var(--qm-font-family-display);font-size:22px;text-decoration:none;border-bottom:1px solid var(--qm-color-neutral-100)}
+  .mnav .btn{width:100%;margin-top:16px}
+  .hero>.wrap{grid-template-columns:1fr;min-height:0;padding-top:40px;padding-bottom:40px;gap:36px}
+  .hero__stack figure:nth-child(2){transform:translateY(-14px)}
+  .sec__head,.panel__grid,.contact{grid-template-columns:1fr}
+  .sec__head{margin-bottom:28px;gap:12px}
+  .panel__grid{gap:28px;margin-bottom:28px}
 }
 @media (max-width:560px){
-  .top .btn{display:none}
-  .hero__sym{width:104px;margin-bottom:28px}
-  .segs,.steps{grid-template-columns:1fr}
-  .doc{grid-template-columns:96px 1fr}.doc__cover img{width:96px}
+  html{scroll-padding-top:64px}
+  .sec{padding:56px 0}
+  .hero__sym{display:none}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .hero__lead{font-size:15.5px;margin-top:16px}
+  .hero__cta{flex-direction:column;align-items:stretch;margin-top:28px}
+  .hero__stack{gap:10px}
+  .hero__stack figcaption{font-size:10px;letter-spacing:.1em}
+  .hero__facts ul{gap:6px 20px;padding:16px 0}
+  .hero__facts li{font-size:12px}
+  .hero__facts b{font-size:19px;margin-right:5px}
+  .sec__head h2{font-size:30px}
+  .sec__head p{font-size:15px}
+  .tabs{gap:0;margin:0 0 24px}
+  .tab{flex:1 1 0;min-width:96px;padding:14px 6px 12px;align-items:center;text-align:center}
+  .tab__name{font-size:17px;white-space:normal}
+  .tab__sub,.panel__maker,.ticks{display:none}
+  .panel__lead{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .panel__name{font-size:30px}
+  .panel__lead{font-size:15.5px;margin-top:12px}
+  .ticks li{font-size:14px}
+  .panel__cta{flex-direction:column;align-items:stretch}
+  .panel__cta .btn{white-space:normal;min-height:52px;text-align:center;flex-wrap:wrap;gap:2px 8px}
+  .docs{grid-template-columns:1fr;gap:14px}
+  .shots{margin:0 -16px;padding:0 16px 10px;grid-auto-columns:62%;scroll-padding:0 16px}
+  .segs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;background:none;border:0;border-radius:0;gap:12px;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px;scrollbar-width:none}
+  .segs::-webkit-scrollbar{display:none}
+  .seg{scroll-snap-align:start;border:1px solid var(--qm-color-neutral-200);border-radius:var(--qm-radius-lg);padding:22px 20px}
+  .seg:last-child{grid-column:auto}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{display:grid;grid-template-columns:40px 1fr;column-gap:12px;padding:18px 0}
+  .step__n{grid-row:span 2;padding-top:4px}
+  .step h3{font-size:20px;margin:0 0 4px}
+  .step p{font-size:14.5px}
+  .contact h2{font-size:32px}
+  .drawer{width:100vw}
+  .drawer__head{padding:18px 16px 12px}
+  .drawer__body{padding:4px 16px 20px}
+  .drawer__foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  footer .wrap{flex-direction:column;align-items:flex-start}
   .viewer__nav{position:absolute;bottom:16px}.viewer__prev{left:16px}.viewer__next{right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -363,7 +427,15 @@ footer svg{height:34px;width:auto}
       <li><a href="#contato">Contato</a></li>
     </ul></nav>
     <a class="btn btn--accent" href="#contato">Falar com a gente</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <a href="#marcas">Marcas</a>
+    <a href="#segmentos">Para quem</a>
+    <a href="#como">Como atuamos</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn--accent" href="#contato">Falar com a gente</a>
+  </nav>
 </header>
 
 <main id="inicio">
@@ -394,110 +466,201 @@ footer svg{height:34px;width:auto}
   <div class="wrap">
     <div class="sec__head">
       <div><p class="eyebrow">Marcas representadas</p><h2>Indústrias que levamos até você</h2></div>
-      <p>Cada marca tem a sua linha completa abaixo, com o material oficial para folhear ou baixar. Para preço, prazo e condições, fale direto com a gente.</p>
+      <p>Escolha a marca para ver destaques, material oficial e a linha completa.</p>
     </div>
-    <div class="brands">
-      <a class="brand-card" href="#foodbase">
-        <div class="brand-card__media"><img src="material/imagens/folder-foodbase-gelados-2026/p16-019.webp" alt="Material Foodbase Brasil" loading="lazy" width="600" height="800"></div>
-        <div class="brand-card__body">
-          <p class="eyebrow">Gelados comestíveis e confeitaria</p>
-          <h3>Foodbase Brasil</h3>
-          <p>Bases, saborizantes, ligas e cacau para sorvete de massa, gelato, soft, frozen yogurt, açaí e picolé.</p>
-          <span class="link">Ver linha de produtos 
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" />
-</svg>
-</span>
-        </div>
-      </a>
-      <a class="brand-card" href="#jazam">
-        <div class="brand-card__media"><img src="material/imagens/catalogo-internet-02-2026/p02-000.webp" alt="Material Jazam" loading="lazy" width="600" height="800"></div>
-        <div class="brand-card__body">
-          <p class="eyebrow">Confeitos, chocolates e amendoim</p>
-          <h3>Jazam</h3>
-          <p>Confeitos Coloreti, cremes Ducrem, coberturas Chocomais, bombons, doces e snacks de amendoim.</p>
-          <span class="link">Ver linha de produtos 
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" />
-</svg>
-</span>
-        </div>
-      </a>
-      <a class="brand-card" href="#sukest">
-        <div class="brand-card__media"><img src="material/capas/catalogo-sukest-2025.webp" alt="Material Sukest" loading="lazy" width="600" height="800"></div>
-        <div class="brand-card__body">
-          <p class="eyebrow">Chicles de bola e refrescos</p>
-          <h3>Sukest</h3>
-          <p>Chicles de bola recheados, chicles Spish, pacotes sortidos e refrescos em pó de 1 e 10 litros.</p>
-          <span class="link">Ver linha de produtos 
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" />
-</svg>
-</span>
-        </div>
-      </a></div>
-  </div>
-</section>
-
-
-  <section class="brand" id="foodbase" aria-labelledby="foodbase-t">
-    <div class="wrap">
-      <header class="brand__head">
-        <div>
-          <p class="eyebrow">Gelados comestíveis e confeitaria</p>
-          <h2 id="foodbase-t">Foodbase Brasil</h2>
-          <p class="brand__maker">Fábrica em Ubá (MG) · centro de treinamento e inovação em São Paulo (SP)</p>
-        </div>
-        <div class="brand__intro">
-          <p>Mais de 200 insumos para quem produz gelados comestíveis: bases completas, saborizantes em quatro linhas, ligas e melhoradores de cremosidade, além de cacau em pó e incrementos. Inclui linhas zero açúcar, vegana e o lançamento dos cremes proteicos Supernuttes.</p>
+    <div class="tabs" role="tablist" aria-label="Marcas representadas"><button class="tab" role="tab" type="button" id="tab-foodbase" aria-controls="foodbase" aria-selected="true">
+        <span class="tab__name">Foodbase Brasil</span><span class="tab__sub">Gelados comestíveis e confeitaria</span>
+      </button><button class="tab" role="tab" type="button" id="tab-jazam" aria-controls="jazam" aria-selected="false" tabindex="-1">
+        <span class="tab__name">Jazam</span><span class="tab__sub">Confeitos, chocolates e amendoim</span>
+      </button><button class="tab" role="tab" type="button" id="tab-sukest" aria-controls="sukest" aria-selected="false" tabindex="-1">
+        <span class="tab__name">Sukest</span><span class="tab__sub">Chicles de bola e refrescos</span>
+      </button></div>
+    
+    <div class="panel" role="tabpanel" id="foodbase" aria-labelledby="tab-foodbase">
+      <div class="panel__grid">
+        <div class="panel__text">
+          <h3 class="panel__name">Foodbase Brasil</h3>
+          <p class="panel__maker">Fábrica em Ubá (MG) · centro de treinamento e inovação em São Paulo (SP)</p>
+          <p class="panel__lead">Mais de 200 insumos para quem produz gelados comestíveis: bases completas, saborizantes em quatro linhas, ligas e melhoradores de cremosidade, além de cacau em pó e incrementos. Inclui linhas zero açúcar, vegana e o lançamento dos cremes proteicos Supernuttes.</p>
           <ul class="ticks"><li>Mais de 200 produtos e mais de 11 anos de mercado</li><li>Linhas zero açúcar (Fort Base Leite Zero) e vegana (Fort Base Vegana)</li><li>Lançamento: cremes proteicos Choconutte Peanut (30% de proteína) e Super Nutte (27%), zero açúcares adicionados</li></ul>
-          <div class="brand__cta">
-            <a class="btn btn--accent" href="#contato">Pedir condições</a>
-            <a class="btn btn--ghost" href="https://www.foodbase.com.br" target="_blank" rel="noopener">Site da marca</a>
+          <div class="panel__cta">
+            <button class="btn btn--primary" type="button" data-linha="foodbase">Ver linha completa <span class="btn__meta">21 linhas · 242+ itens</span></button>
+            <a class="btn btn--ghost" href="#contato">Pedir condições</a>
           </div>
         </div>
-      </header>
-      <div class="shots"><figure class="shot shot--recorte"><img src="material/imagens/filipeta-supernuttes-2026/p01-000-recorte.webp" alt="Choconutte Peanut Proteico · 30% de proteína" loading="lazy"><figcaption>Choconutte Peanut Proteico · 30% de proteína</figcaption></figure><figure class="shot shot--recorte"><img src="material/imagens/filipeta-supernuttes-2026/p02-002-recorte.webp" alt="Super Nutte Proteico · 27% de proteína" loading="lazy"><figcaption>Super Nutte Proteico · 27% de proteína</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p11-009.webp" alt="Cremes de frutas" loading="lazy"><figcaption>Cremes de frutas</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p12-012.webp" alt="Fort Base Leite · sorvete de massa" loading="lazy"><figcaption>Fort Base Leite · sorvete de massa</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p14-014.webp" alt="Fort Base Gelato · gelato italiano" loading="lazy"><figcaption>Fort Base Gelato · gelato italiano</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p16-019.webp" alt="Fort Base Soft · soft e expresso" loading="lazy"><figcaption>Fort Base Soft · soft e expresso</figcaption></figure><figure class="shot shot--recorte"><img src="material/imagens/folder-foodbase-gelados-2026/p10-007-recorte.webp" alt="Bases para cremes de açaí" loading="lazy"><figcaption>Bases para cremes de açaí</figcaption></figure></div>
-      <div class="brand__grid">
-        <div class="cats">
-          <h3 class="h-sub">Linha de produtos</h3>
+        <aside class="docs">
+          <p class="h-sub">Material oficial</p>
           
+        <div class="doc">
+          <button class="doc__cover" type="button" data-viewer="foodbase-0" aria-label="Folhear Folder 2026 · Ingredientes inteligentes para gelados comestíveis">
+            <img src="material/capas/folder-foodbase-gelados-2026.webp" alt="" loading="lazy">
+            <span class="doc__badge">
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+</svg>
+ 31 p.</span>
+          </button>
+          <div class="doc__meta">
+            <p class="doc__title">Folder 2026 · Ingredientes inteligentes para gelados comestíveis</p>
+            <div class="doc__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-viewer="foodbase-0">
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+</svg>
+ Folhear</button>
+              <a class="btn btn--ghost btn--sm" href="material/pdf/folder-foodbase-gelados-2026.pdf" download>
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" />
+</svg>
+ PDF</a>
+            </div>
+          </div>
+          <script type="application/json" id="pages-foodbase-0">{"titulo":"Folder 2026 · Ingredientes inteligentes para gelados comestíveis","paginas":["material/paginas/folder-foodbase-gelados-2026/p-01.webp","material/paginas/folder-foodbase-gelados-2026/p-02.webp","material/paginas/folder-foodbase-gelados-2026/p-03.webp","material/paginas/folder-foodbase-gelados-2026/p-04.webp","material/paginas/folder-foodbase-gelados-2026/p-05.webp","material/paginas/folder-foodbase-gelados-2026/p-06.webp","material/paginas/folder-foodbase-gelados-2026/p-07.webp","material/paginas/folder-foodbase-gelados-2026/p-08.webp","material/paginas/folder-foodbase-gelados-2026/p-09.webp","material/paginas/folder-foodbase-gelados-2026/p-10.webp","material/paginas/folder-foodbase-gelados-2026/p-11.webp","material/paginas/folder-foodbase-gelados-2026/p-12.webp","material/paginas/folder-foodbase-gelados-2026/p-13.webp","material/paginas/folder-foodbase-gelados-2026/p-14.webp","material/paginas/folder-foodbase-gelados-2026/p-15.webp","material/paginas/folder-foodbase-gelados-2026/p-16.webp","material/paginas/folder-foodbase-gelados-2026/p-17.webp","material/paginas/folder-foodbase-gelados-2026/p-18.webp","material/paginas/folder-foodbase-gelados-2026/p-19.webp","material/paginas/folder-foodbase-gelados-2026/p-20.webp","material/paginas/folder-foodbase-gelados-2026/p-21.webp","material/paginas/folder-foodbase-gelados-2026/p-22.webp","material/paginas/folder-foodbase-gelados-2026/p-23.webp","material/paginas/folder-foodbase-gelados-2026/p-24.webp","material/paginas/folder-foodbase-gelados-2026/p-25.webp","material/paginas/folder-foodbase-gelados-2026/p-26.webp","material/paginas/folder-foodbase-gelados-2026/p-27.webp","material/paginas/folder-foodbase-gelados-2026/p-28.webp","material/paginas/folder-foodbase-gelados-2026/p-29.webp","material/paginas/folder-foodbase-gelados-2026/p-30.webp","material/paginas/folder-foodbase-gelados-2026/p-31.webp"]}</script>
+        </div>
+        <div class="doc">
+          <button class="doc__cover" type="button" data-viewer="foodbase-1" aria-label="Folhear Lançamento 2026 · Supernuttes proteicos">
+            <img src="material/capas/filipeta-supernuttes-2026.webp" alt="" loading="lazy">
+            <span class="doc__badge">
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+</svg>
+ 2 p.</span>
+          </button>
+          <div class="doc__meta">
+            <p class="doc__title">Lançamento 2026 · Supernuttes proteicos</p>
+            <div class="doc__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-viewer="foodbase-1">
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+</svg>
+ Folhear</button>
+              <a class="btn btn--ghost btn--sm" href="material/pdf/filipeta-supernuttes-2026.pdf" download>
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" />
+</svg>
+ PDF</a>
+            </div>
+          </div>
+          <script type="application/json" id="pages-foodbase-1">{"titulo":"Lançamento 2026 · Supernuttes proteicos","paginas":["material/paginas/filipeta-supernuttes-2026/p-1.webp","material/paginas/filipeta-supernuttes-2026/p-2.webp"]}</script>
+        </div>
+          <a class="docs__site" href="https://www.foodbase.com.br" target="_blank" rel="noopener">Site da marca 
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a>
+        </aside>
+      </div>
+      <div class="shots" aria-label="Destaques Foodbase Brasil"><figure class="shot shot--recorte"><img src="material/imagens/filipeta-supernuttes-2026/p01-000-recorte.webp" alt="Choconutte Peanut Proteico · 30% de proteína" loading="lazy"><figcaption>Choconutte Peanut Proteico · 30% de proteína</figcaption></figure><figure class="shot shot--recorte"><img src="material/imagens/filipeta-supernuttes-2026/p02-002-recorte.webp" alt="Super Nutte Proteico · 27% de proteína" loading="lazy"><figcaption>Super Nutte Proteico · 27% de proteína</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p11-009.webp" alt="Cremes de frutas" loading="lazy"><figcaption>Cremes de frutas</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p12-012.webp" alt="Fort Base Leite · sorvete de massa" loading="lazy"><figcaption>Fort Base Leite · sorvete de massa</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p14-014.webp" alt="Fort Base Gelato · gelato italiano" loading="lazy"><figcaption>Fort Base Gelato · gelato italiano</figcaption></figure><figure class="shot shot--foto"><img src="material/imagens/folder-foodbase-gelados-2026/p16-019.webp" alt="Fort Base Soft · soft e expresso" loading="lazy"><figcaption>Fort Base Soft · soft e expresso</figcaption></figure><figure class="shot shot--recorte"><img src="material/imagens/folder-foodbase-gelados-2026/p10-007-recorte.webp" alt="Bases para cremes de açaí" loading="lazy"><figcaption>Bases para cremes de açaí</figcaption></figure></div>
+      <dialog class="drawer" id="linha-foodbase" aria-labelledby="linha-foodbase-t">
+        <div class="drawer__head">
+          <div><p class="eyebrow">Linha de produtos</p><h3 id="linha-foodbase-t">Foodbase Brasil</h3></div>
+          <button class="drawer__close" type="button" aria-label="Fechar">
+<svg class="ico" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+        </div>
+        <div class="drawer__body">
         <details class="cat" open>
           <summary><span>Lançamento · cremes proteicos Supernuttes</span><span class="cat__n">2 itens</span></summary>
           <p class="cat__desc">Balde de 3 kg, zero açúcares adicionados, para mesclar e usar como pasta de topping.</p>
@@ -602,14 +765,28 @@ footer svg{height:34px;width:auto}
           <summary><span>Outras linhas (confeitaria e internacional)</span><span class="cat__n">6 itens</span></summary>
           <p class="cat__desc">Linhas citadas no folder sem lista de produtos e códigos: mesclas, recheios e coberturas; bisnagas; pastas e variegatos; Foodbase Confeitaria; Foodbase Itália; Foodbase Internacional.</p>
           <ul class="chips"><li>MESCLAS, RECHEIOS E COBERTURAS</li><li>BISNAGAS</li><li>PASTAS E VARIEGATOS</li><li>FOODBASE CONFEITARIA</li><li>FOODBASE ITÁLIA</li><li>FOODBASE INTERNACIONAL</li></ul>
-        </details>
+        </details></div>
+        <div class="drawer__foot"><a class="btn btn--accent" href="#contato">Pedir condições desta linha</a></div>
+      </dialog>
+    </div>
+    <div class="panel" role="tabpanel" id="jazam" aria-labelledby="tab-jazam" hidden>
+      <div class="panel__grid">
+        <div class="panel__text">
+          <h3 class="panel__name">Jazam</h3>
+          <p class="panel__maker">Pompeia S.A. · Jazam Alimentos e Jazam Peanuts</p>
+          <p class="panel__lead">Mais de 150 produtos para varejo, confeitarias, sorveterias e food service: dos confeitos Coloreti e cremes Ducrem às coberturas Chocomais, bombons Happy e Croc Choc, chocolates Chokiss e a linha completa de doces e snacks de amendoim, com versões a granel e em caixa para operação profissional.</p>
+          <ul class="ticks"><li>Certificação FSSC 22000 e selo Pró-Amendoim (ABICAB)</li><li>Produtos presentes em mais de 50 países</li><li>Duas unidades fabris, 85.000 m² e operação 24 horas</li></ul>
+          <div class="panel__cta">
+            <button class="btn btn--primary" type="button" data-linha="jazam">Ver linha completa <span class="btn__meta">17 linhas · 112+ itens</span></button>
+            <a class="btn btn--ghost" href="#contato">Pedir condições</a>
+          </div>
         </div>
         <aside class="docs">
-          <h3 class="h-sub">Material da marca</h3>
+          <p class="h-sub">Material oficial</p>
           
         <div class="doc">
-          <button class="doc__cover" type="button" data-viewer="foodbase-0" aria-label="Folhear Folder 2026 · Ingredientes inteligentes para gelados comestíveis">
-            <img src="material/capas/folder-foodbase-gelados-2026.webp" alt="" loading="lazy">
+          <button class="doc__cover" type="button" data-viewer="jazam-0" aria-label="Folhear Catálogo de produtos Jazam 2026">
+            <img src="material/capas/catalogo-internet-02-2026.webp" alt="" loading="lazy">
             <span class="doc__badge">
 <svg class="ico ico--sm" aria-hidden="true"
  
@@ -626,12 +803,12 @@ footer svg{height:34px;width:auto}
   <path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
 </svg>
- 31 páginas</span>
+ 24 p.</span>
           </button>
           <div class="doc__meta">
-            <p class="doc__title">Folder 2026 · Ingredientes inteligentes para gelados comestíveis</p>
+            <p class="doc__title">Catálogo de produtos Jazam 2026</p>
             <div class="doc__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-viewer="foodbase-0">
+              <button class="btn btn--ghost btn--sm" type="button" data-viewer="jazam-0">
 <svg class="ico ico--sm" aria-hidden="true"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -648,7 +825,7 @@ footer svg{height:34px;width:auto}
   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
 </svg>
  Folhear</button>
-              <a class="btn btn--ghost btn--sm" href="material/pdf/folder-foodbase-gelados-2026.pdf" download>
+              <a class="btn btn--ghost btn--sm" href="material/pdf/catalogo-internet-02-2026.pdf" download>
 <svg class="ico ico--sm" aria-hidden="true"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -669,12 +846,9 @@ footer svg{height:34px;width:auto}
  PDF</a>
             </div>
           </div>
-          <script type="application/json" id="pages-foodbase-0">{"titulo":"Folder 2026 · Ingredientes inteligentes para gelados comestíveis","paginas":["material/paginas/folder-foodbase-gelados-2026/p-01.webp","material/paginas/folder-foodbase-gelados-2026/p-02.webp","material/paginas/folder-foodbase-gelados-2026/p-03.webp","material/paginas/folder-foodbase-gelados-2026/p-04.webp","material/paginas/folder-foodbase-gelados-2026/p-05.webp","material/paginas/folder-foodbase-gelados-2026/p-06.webp","material/paginas/folder-foodbase-gelados-2026/p-07.webp","material/paginas/folder-foodbase-gelados-2026/p-08.webp","material/paginas/folder-foodbase-gelados-2026/p-09.webp","material/paginas/folder-foodbase-gelados-2026/p-10.webp","material/paginas/folder-foodbase-gelados-2026/p-11.webp","material/paginas/folder-foodbase-gelados-2026/p-12.webp","material/paginas/folder-foodbase-gelados-2026/p-13.webp","material/paginas/folder-foodbase-gelados-2026/p-14.webp","material/paginas/folder-foodbase-gelados-2026/p-15.webp","material/paginas/folder-foodbase-gelados-2026/p-16.webp","material/paginas/folder-foodbase-gelados-2026/p-17.webp","material/paginas/folder-foodbase-gelados-2026/p-18.webp","material/paginas/folder-foodbase-gelados-2026/p-19.webp","material/paginas/folder-foodbase-gelados-2026/p-20.webp","material/paginas/folder-foodbase-gelados-2026/p-21.webp","material/paginas/folder-foodbase-gelados-2026/p-22.webp","material/paginas/folder-foodbase-gelados-2026/p-23.webp","material/paginas/folder-foodbase-gelados-2026/p-24.webp","material/paginas/folder-foodbase-gelados-2026/p-25.webp","material/paginas/folder-foodbase-gelados-2026/p-26.webp","material/paginas/folder-foodbase-gelados-2026/p-27.webp","material/paginas/folder-foodbase-gelados-2026/p-28.webp","material/paginas/folder-foodbase-gelados-2026/p-29.webp","material/paginas/folder-foodbase-gelados-2026/p-30.webp","material/paginas/folder-foodbase-gelados-2026/p-31.webp"]}</script>
+          <script type="application/json" id="pages-jazam-0">{"titulo":"Catálogo de produtos Jazam 2026","paginas":["material/paginas/catalogo-internet-02-2026/p-01.webp","material/paginas/catalogo-internet-02-2026/p-02.webp","material/paginas/catalogo-internet-02-2026/p-03.webp","material/paginas/catalogo-internet-02-2026/p-04.webp","material/paginas/catalogo-internet-02-2026/p-05.webp","material/paginas/catalogo-internet-02-2026/p-06.webp","material/paginas/catalogo-internet-02-2026/p-07.webp","material/paginas/catalogo-internet-02-2026/p-08.webp","material/paginas/catalogo-internet-02-2026/p-09.webp","material/paginas/catalogo-internet-02-2026/p-10.webp","material/paginas/catalogo-internet-02-2026/p-11.webp","material/paginas/catalogo-internet-02-2026/p-12.webp","material/paginas/catalogo-internet-02-2026/p-13.webp","material/paginas/catalogo-internet-02-2026/p-14.webp","material/paginas/catalogo-internet-02-2026/p-15.webp","material/paginas/catalogo-internet-02-2026/p-16.webp","material/paginas/catalogo-internet-02-2026/p-17.webp","material/paginas/catalogo-internet-02-2026/p-18.webp","material/paginas/catalogo-internet-02-2026/p-19.webp","material/paginas/catalogo-internet-02-2026/p-20.webp","material/paginas/catalogo-internet-02-2026/p-21.webp","material/paginas/catalogo-internet-02-2026/p-22.webp","material/paginas/catalogo-internet-02-2026/p-23.webp","material/paginas/catalogo-internet-02-2026/p-24.webp"]}</script>
         </div>
-        <div class="doc">
-          <button class="doc__cover" type="button" data-viewer="foodbase-1" aria-label="Folhear Lançamento 2026 · Supernuttes proteicos">
-            <img src="material/capas/filipeta-supernuttes-2026.webp" alt="" loading="lazy">
-            <span class="doc__badge">
+          <a class="docs__site" href="https://www.jazamalimentos.com.br" target="_blank" rel="noopener">Site da marca 
 <svg class="ico ico--sm" aria-hidden="true"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -687,80 +861,35 @@ footer svg{height:34px;width:auto}
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
 </svg>
- 2 páginas</span>
-          </button>
-          <div class="doc__meta">
-            <p class="doc__title">Lançamento 2026 · Supernuttes proteicos</p>
-            <div class="doc__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-viewer="foodbase-1">
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
-</svg>
- Folhear</button>
-              <a class="btn btn--ghost btn--sm" href="material/pdf/filipeta-supernuttes-2026.pdf" download>
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M12 18v-6" />
-  <path d="m9 15 3 3 3-3" />
-</svg>
- PDF</a>
-            </div>
-          </div>
-          <script type="application/json" id="pages-foodbase-1">{"titulo":"Lançamento 2026 · Supernuttes proteicos","paginas":["material/paginas/filipeta-supernuttes-2026/p-1.webp","material/paginas/filipeta-supernuttes-2026/p-2.webp"]}</script>
-        </div>
+</a>
         </aside>
       </div>
-    </div>
-  </section>
-  <section class="brand brand--alt" id="jazam" aria-labelledby="jazam-t">
-    <div class="wrap">
-      <header class="brand__head">
-        <div>
-          <p class="eyebrow">Confeitos, chocolates e amendoim</p>
-          <h2 id="jazam-t">Jazam</h2>
-          <p class="brand__maker">Pompeia S.A. · Jazam Alimentos e Jazam Peanuts</p>
+      <div class="shots" aria-label="Destaques Jazam"><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p02-000.webp" alt="Coloreti" loading="lazy"><figcaption>Coloreti</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p06-006-recorte.webp" alt="Ducrem · cremes e pastas" loading="lazy"><figcaption>Ducrem · cremes e pastas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p13-018-recorte.webp" alt="Chocomais · coberturas" loading="lazy"><figcaption>Chocomais · coberturas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p15-022-recorte.webp" alt="Bombons Happy" loading="lazy"><figcaption>Bombons Happy</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p14-020-recorte.webp" alt="Bombons Croc Choc" loading="lazy"><figcaption>Bombons Croc Choc</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p17-025-recorte.webp" alt="Chocolate Chokiss" loading="lazy"><figcaption>Chocolate Chokiss</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p10-014-recorte.webp" alt="Snacks de amendoim" loading="lazy"><figcaption>Snacks de amendoim</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p16-024.webp" alt="Tetop, Top Jelly e Top Mellow" loading="lazy"><figcaption>Tetop, Top Jelly e Top Mellow</figcaption></figure></div>
+      <dialog class="drawer" id="linha-jazam" aria-labelledby="linha-jazam-t">
+        <div class="drawer__head">
+          <div><p class="eyebrow">Linha de produtos</p><h3 id="linha-jazam-t">Jazam</h3></div>
+          <button class="drawer__close" type="button" aria-label="Fechar">
+<svg class="ico" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
         </div>
-        <div class="brand__intro">
-          <p>Mais de 150 produtos para varejo, confeitarias, sorveterias e food service: dos confeitos Coloreti e cremes Ducrem às coberturas Chocomais, bombons Happy e Croc Choc, chocolates Chokiss e a linha completa de doces e snacks de amendoim, com versões a granel e em caixa para operação profissional.</p>
-          <ul class="ticks"><li>Certificação FSSC 22000 e selo Pró-Amendoim (ABICAB)</li><li>Produtos presentes em mais de 50 países</li><li>Duas unidades fabris, 85.000 m² e operação 24 horas</li></ul>
-          <div class="brand__cta">
-            <a class="btn btn--accent" href="#contato">Pedir condições</a>
-            <a class="btn btn--ghost" href="https://www.jazamalimentos.com.br" target="_blank" rel="noopener">Site da marca</a>
-          </div>
-        </div>
-      </header>
-      <div class="shots"><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p02-000.webp" alt="Coloreti" loading="lazy"><figcaption>Coloreti</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p06-006-recorte.webp" alt="Ducrem · cremes e pastas" loading="lazy"><figcaption>Ducrem · cremes e pastas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p13-018-recorte.webp" alt="Chocomais · coberturas" loading="lazy"><figcaption>Chocomais · coberturas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p15-022-recorte.webp" alt="Bombons Happy" loading="lazy"><figcaption>Bombons Happy</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p14-020-recorte.webp" alt="Bombons Croc Choc" loading="lazy"><figcaption>Bombons Croc Choc</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p17-025-recorte.webp" alt="Chocolate Chokiss" loading="lazy"><figcaption>Chocolate Chokiss</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p10-014-recorte.webp" alt="Snacks de amendoim" loading="lazy"><figcaption>Snacks de amendoim</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-internet-02-2026/p16-024.webp" alt="Tetop, Top Jelly e Top Mellow" loading="lazy"><figcaption>Tetop, Top Jelly e Top Mellow</figcaption></figure></div>
-      <div class="brand__grid">
-        <div class="cats">
-          <h3 class="h-sub">Linha de produtos</h3>
-          
+        <div class="drawer__body">
         <details class="cat" open>
           <summary><span>Coloreti mini (pacotes coloridos)</span><span class="cat__n">12 itens</span></summary>
           <p class="cat__desc">Confeitos coloridos mini para cobertura de sorvetes, bolos e confeitaria, em pacotes de 300 g e 500 g.</p>
@@ -845,129 +974,24 @@ footer svg{height:34px;width:auto}
           <summary><span>Food service: caixas, coberturas e amendoim</span><span class="cat__n">8 itens</span></summary>
           <p class="cat__desc">Caixas de Tubitos, Crocante e Happy, Pingo de Leite, Chocomais e AmendoChef em grandes volumes.</p>
           <ul class="chips"><li>Tubitos Caixa</li><li>Crocante Caixa</li><li>Happy 8 g (caixa)</li><li>Happy 13 g (caixa)</li><li>Pingo de Leite Tradicional Caixa</li><li>Chocomais Confeiteiro</li><li>AmendoChef Despeliculado sem Sal</li><li>AmendoChef Granulado sem Sal</li></ul>
-        </details>
-        </div>
-        <aside class="docs">
-          <h3 class="h-sub">Material da marca</h3>
-          
-        <div class="doc">
-          <button class="doc__cover" type="button" data-viewer="jazam-0" aria-label="Folhear Catálogo de produtos Jazam 2026">
-            <img src="material/capas/catalogo-internet-02-2026.webp" alt="" loading="lazy">
-            <span class="doc__badge">
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
-</svg>
- 24 páginas</span>
-          </button>
-          <div class="doc__meta">
-            <p class="doc__title">Catálogo de produtos Jazam 2026</p>
-            <div class="doc__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-viewer="jazam-0">
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
-</svg>
- Folhear</button>
-              <a class="btn btn--ghost btn--sm" href="material/pdf/catalogo-internet-02-2026.pdf" download>
-<svg class="ico ico--sm" aria-hidden="true"
- 
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M12 18v-6" />
-  <path d="m9 15 3 3 3-3" />
-</svg>
- PDF</a>
-            </div>
-          </div>
-          <script type="application/json" id="pages-jazam-0">{"titulo":"Catálogo de produtos Jazam 2026","paginas":["material/paginas/catalogo-internet-02-2026/p-01.webp","material/paginas/catalogo-internet-02-2026/p-02.webp","material/paginas/catalogo-internet-02-2026/p-03.webp","material/paginas/catalogo-internet-02-2026/p-04.webp","material/paginas/catalogo-internet-02-2026/p-05.webp","material/paginas/catalogo-internet-02-2026/p-06.webp","material/paginas/catalogo-internet-02-2026/p-07.webp","material/paginas/catalogo-internet-02-2026/p-08.webp","material/paginas/catalogo-internet-02-2026/p-09.webp","material/paginas/catalogo-internet-02-2026/p-10.webp","material/paginas/catalogo-internet-02-2026/p-11.webp","material/paginas/catalogo-internet-02-2026/p-12.webp","material/paginas/catalogo-internet-02-2026/p-13.webp","material/paginas/catalogo-internet-02-2026/p-14.webp","material/paginas/catalogo-internet-02-2026/p-15.webp","material/paginas/catalogo-internet-02-2026/p-16.webp","material/paginas/catalogo-internet-02-2026/p-17.webp","material/paginas/catalogo-internet-02-2026/p-18.webp","material/paginas/catalogo-internet-02-2026/p-19.webp","material/paginas/catalogo-internet-02-2026/p-20.webp","material/paginas/catalogo-internet-02-2026/p-21.webp","material/paginas/catalogo-internet-02-2026/p-22.webp","material/paginas/catalogo-internet-02-2026/p-23.webp","material/paginas/catalogo-internet-02-2026/p-24.webp"]}</script>
-        </div>
-        </aside>
-      </div>
+        </details></div>
+        <div class="drawer__foot"><a class="btn btn--accent" href="#contato">Pedir condições desta linha</a></div>
+      </dialog>
     </div>
-  </section>
-  <section class="brand" id="sukest" aria-labelledby="sukest-t">
-    <div class="wrap">
-      <header class="brand__head">
-        <div>
-          <p class="eyebrow">Chicles de bola e refrescos</p>
-          <h2 id="sukest-t">Sukest</h2>
-          <p class="brand__maker">Sukest Indústria de Alimentos e Farma</p>
-        </div>
-        <div class="brand__intro">
-          <p>Chicles de bola com recheio de fruta (Frulets, Criaturas, Terror Zone e Festball), a linha Spish em cinco sabores, os pacotes sortidos Gummers e Megaball e os refrescos em pó Sukest em sachê de 1 litro e pacote de 10 litros.</p>
+    <div class="panel" role="tabpanel" id="sukest" aria-labelledby="tab-sukest" hidden>
+      <div class="panel__grid">
+        <div class="panel__text">
+          <h3 class="panel__name">Sukest</h3>
+          <p class="panel__maker">Sukest Indústria de Alimentos e Farma</p>
+          <p class="panel__lead">Chicles de bola com recheio de fruta (Frulets, Criaturas, Terror Zone e Festball), a linha Spish em cinco sabores, os pacotes sortidos Gummers e Megaball e os refrescos em pó Sukest em sachê de 1 litro e pacote de 10 litros.</p>
           <ul class="ticks"><li>Chicles de bola com recheio de fruta</li><li>Casquinha crocante nas linhas Frulets e Megaball</li><li>Refresco em dois formatos: sachê de 1 litro e pacote de 10 litros</li></ul>
-          <div class="brand__cta">
-            <a class="btn btn--accent" href="#contato">Pedir condições</a>
-            <a class="btn btn--ghost" href="https://www.sukest.com.br" target="_blank" rel="noopener">Site da marca</a>
+          <div class="panel__cta">
+            <button class="btn btn--primary" type="button" data-linha="sukest">Ver linha completa <span class="btn__meta">5 linhas · 27+ itens</span></button>
+            <a class="btn btn--ghost" href="#contato">Pedir condições</a>
           </div>
         </div>
-      </header>
-      <div class="shots"><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p02-001.webp" alt="Frulets" loading="lazy"><figcaption>Frulets</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p03-002.webp" alt="Criaturas" loading="lazy"><figcaption>Criaturas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p04-003.webp" alt="Terror Zone" loading="lazy"><figcaption>Terror Zone</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p05-004.webp" alt="Festball" loading="lazy"><figcaption>Festball</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p06-005.webp" alt="Spish" loading="lazy"><figcaption>Spish</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p07-006.webp" alt="Gummers e Megaball" loading="lazy"><figcaption>Gummers e Megaball</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p08-007.webp" alt="Refresco Sukest 1 litro" loading="lazy"><figcaption>Refresco Sukest 1 litro</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p09-008.webp" alt="Refresco Sukest 10 litros" loading="lazy"><figcaption>Refresco Sukest 10 litros</figcaption></figure></div>
-      <div class="brand__grid">
-        <div class="cats">
-          <h3 class="h-sub">Linha de produtos</h3>
-          
-        <details class="cat" open>
-          <summary><span>Chicles de bola recheados</span><span class="cat__n">8 itens</span></summary>
-          <p class="cat__desc">Chicles de bola com recheio de fruta e casquinha crocante, em linhas temáticas.</p>
-          <ul class="chips"><li>FRULETS (sabor morango)</li><li>CRIATURAS . DRAGÃO</li><li>CRIATURAS . CROCODILO</li><li>CRIATURAS . TARÂNTULA</li><li>TERROR ZONE OLHOS</li><li>TERROR ZONE CAVEIRA</li><li>CHICLE FESTBALL MORANGO</li><li>CHICLE FESTBALL TUTTI-FRUTTI</li></ul>
-        </details>
-        <details class="cat">
-          <summary><span>Chicles Spish</span><span class="cat__n">5 itens</span></summary>
-          <p class="cat__desc">Chicles de bola em pacote de 160 g, nos sabores banana, morango, uva, hortelã e tutti frutti.</p>
-          <ul class="chips"><li>CHICLE SPISH BANANA</li><li>CHICLE SPISH MORANGO</li><li>CHICLE SPISH UVA</li><li>CHICLE SPISH HORTELA</li><li>CHICLE SPISH TUTTI FRUTTI</li></ul>
-        </details>
-        <details class="cat">
-          <summary><span>Chicles em pacote sortido</span><span class="cat__n">2 itens</span></summary>
-          <p class="cat__desc">Chicles de bola com casquinha crocante em pacotes sortidos de 300 g e 440 g.</p>
-          <ul class="chips"><li>CHICLE GUMMERS PACOTE SORTIDO</li><li>CHICLE MEGABALL PACOTE SORTIDO</li></ul>
-        </details>
-        <details class="cat">
-          <summary><span>Refresco em pó Sukest 1 litro</span><span class="cat__n">6 itens</span></summary>
-          <p class="cat__desc">Refresco em pó em sachê de 18 g que rende 1 litro, vendido em display de 15 sachês.</p>
-          <ul class="chips"><li>Laranja 1 L</li><li>Abacaxi 1 L</li><li>Maracujá 1 L</li><li>Limão 1 L</li><li>Uva 1 L</li><li>Morango 1 L</li></ul>
-        </details>
-        <details class="cat">
-          <summary><span>Refresco em pó Sukest 10 litros</span><span class="cat__n">6 itens</span></summary>
-          <p class="cat__desc">Refresco em pó em pacote de 180 g que rende 10 litros, em caixas de 20 pacotes.</p>
-          <ul class="chips"><li>Laranja 10 L</li><li>Uva 10 L</li><li>Morango 10 L</li><li>Abacaxi 10 L</li><li>Maracujá 10 L</li><li>Limão 10 L</li></ul>
-        </details>
-        </div>
         <aside class="docs">
-          <h3 class="h-sub">Material da marca</h3>
+          <p class="h-sub">Material oficial</p>
           
         <div class="doc">
           <button class="doc__cover" type="button" data-viewer="sukest-0" aria-label="Folhear Catálogo Sukest 2025">
@@ -988,7 +1012,7 @@ footer svg{height:34px;width:auto}
   <path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
 </svg>
- 10 páginas</span>
+ 10 p.</span>
           </button>
           <div class="doc__meta">
             <p class="doc__title">Catálogo Sukest 2025</p>
@@ -1033,10 +1057,78 @@ footer svg{height:34px;width:auto}
           </div>
           <script type="application/json" id="pages-sukest-0">{"titulo":"Catálogo Sukest 2025","paginas":["material/paginas/catalogo-sukest-2025/p-01.webp","material/paginas/catalogo-sukest-2025/p-02.webp","material/paginas/catalogo-sukest-2025/p-03.webp","material/paginas/catalogo-sukest-2025/p-04.webp","material/paginas/catalogo-sukest-2025/p-05.webp","material/paginas/catalogo-sukest-2025/p-06.webp","material/paginas/catalogo-sukest-2025/p-07.webp","material/paginas/catalogo-sukest-2025/p-08.webp","material/paginas/catalogo-sukest-2025/p-09.webp","material/paginas/catalogo-sukest-2025/p-10.webp"]}</script>
         </div>
+          <a class="docs__site" href="https://www.sukest.com.br" target="_blank" rel="noopener">Site da marca 
+<svg class="ico ico--sm" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a>
         </aside>
       </div>
+      <div class="shots" aria-label="Destaques Sukest"><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p02-001.webp" alt="Frulets" loading="lazy"><figcaption>Frulets</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p03-002.webp" alt="Criaturas" loading="lazy"><figcaption>Criaturas</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p04-003.webp" alt="Terror Zone" loading="lazy"><figcaption>Terror Zone</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p05-004.webp" alt="Festball" loading="lazy"><figcaption>Festball</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p06-005.webp" alt="Spish" loading="lazy"><figcaption>Spish</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p07-006.webp" alt="Gummers e Megaball" loading="lazy"><figcaption>Gummers e Megaball</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p08-007.webp" alt="Refresco Sukest 1 litro" loading="lazy"><figcaption>Refresco Sukest 1 litro</figcaption></figure><figure class="shot shot--pagina"><img src="material/imagens/catalogo-sukest-2025/p09-008.webp" alt="Refresco Sukest 10 litros" loading="lazy"><figcaption>Refresco Sukest 10 litros</figcaption></figure></div>
+      <dialog class="drawer" id="linha-sukest" aria-labelledby="linha-sukest-t">
+        <div class="drawer__head">
+          <div><p class="eyebrow">Linha de produtos</p><h3 id="linha-sukest-t">Sukest</h3></div>
+          <button class="drawer__close" type="button" aria-label="Fechar">
+<svg class="ico" aria-hidden="true"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+        </div>
+        <div class="drawer__body">
+        <details class="cat" open>
+          <summary><span>Chicles de bola recheados</span><span class="cat__n">8 itens</span></summary>
+          <p class="cat__desc">Chicles de bola com recheio de fruta e casquinha crocante, em linhas temáticas.</p>
+          <ul class="chips"><li>FRULETS (sabor morango)</li><li>CRIATURAS . DRAGÃO</li><li>CRIATURAS . CROCODILO</li><li>CRIATURAS . TARÂNTULA</li><li>TERROR ZONE OLHOS</li><li>TERROR ZONE CAVEIRA</li><li>CHICLE FESTBALL MORANGO</li><li>CHICLE FESTBALL TUTTI-FRUTTI</li></ul>
+        </details>
+        <details class="cat">
+          <summary><span>Chicles Spish</span><span class="cat__n">5 itens</span></summary>
+          <p class="cat__desc">Chicles de bola em pacote de 160 g, nos sabores banana, morango, uva, hortelã e tutti frutti.</p>
+          <ul class="chips"><li>CHICLE SPISH BANANA</li><li>CHICLE SPISH MORANGO</li><li>CHICLE SPISH UVA</li><li>CHICLE SPISH HORTELA</li><li>CHICLE SPISH TUTTI FRUTTI</li></ul>
+        </details>
+        <details class="cat">
+          <summary><span>Chicles em pacote sortido</span><span class="cat__n">2 itens</span></summary>
+          <p class="cat__desc">Chicles de bola com casquinha crocante em pacotes sortidos de 300 g e 440 g.</p>
+          <ul class="chips"><li>CHICLE GUMMERS PACOTE SORTIDO</li><li>CHICLE MEGABALL PACOTE SORTIDO</li></ul>
+        </details>
+        <details class="cat">
+          <summary><span>Refresco em pó Sukest 1 litro</span><span class="cat__n">6 itens</span></summary>
+          <p class="cat__desc">Refresco em pó em sachê de 18 g que rende 1 litro, vendido em display de 15 sachês.</p>
+          <ul class="chips"><li>Laranja 1 L</li><li>Abacaxi 1 L</li><li>Maracujá 1 L</li><li>Limão 1 L</li><li>Uva 1 L</li><li>Morango 1 L</li></ul>
+        </details>
+        <details class="cat">
+          <summary><span>Refresco em pó Sukest 10 litros</span><span class="cat__n">6 itens</span></summary>
+          <p class="cat__desc">Refresco em pó em pacote de 180 g que rende 10 litros, em caixas de 20 pacotes.</p>
+          <ul class="chips"><li>Laranja 10 L</li><li>Uva 10 L</li><li>Morango 10 L</li><li>Abacaxi 10 L</li><li>Maracujá 10 L</li><li>Limão 10 L</li></ul>
+        </details></div>
+        <div class="drawer__foot"><a class="btn btn--accent" href="#contato">Pedir condições desta linha</a></div>
+      </dialog>
     </div>
-  </section>
+  </div>
+</section>
 
 <section class="sec" id="segmentos">
   <div class="wrap">
@@ -1224,6 +1316,40 @@ footer svg{height:34px;width:auto}
   </div>
 </div>
 
+<script>
+(function () {
+  var top = document.querySelector('.top'), mb = document.querySelector('.menu-btn');
+  function menu(open) { top.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); }
+  mb.addEventListener('click', function () { menu(!top.classList.contains('open')); });
+  document.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function select(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    t.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  var h = location.hash.slice(1), t0 = h && document.getElementById('tab-' + h);
+  if (t0) { select(t0); document.getElementById('marcas').scrollIntoView(); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-linha]');
+    if (b) { document.getElementById('linha-' + b.getAttribute('data-linha')).showModal(); document.body.style.overflow = 'hidden'; return; }
+    var c = e.target.closest('.drawer__close');
+    if (c) { c.closest('dialog').close(); return; }
+    if (e.target.tagName === 'DIALOG' && e.target.classList.contains('drawer')) e.target.close();
+  });
+  document.querySelectorAll('.drawer').forEach(function (d) { d.addEventListener('close', function () { document.body.style.overflow = ''; }); });
+})();
+</script>
 <script>
 (function () {
   var v = document.querySelector('.viewer'), img = v.querySelector('img'), t = v.querySelector('.viewer__title'), n = v.querySelector('.viewer__count');
